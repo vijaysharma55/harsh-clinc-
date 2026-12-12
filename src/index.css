@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display font-medium tracking-tight text-ink;
+    line-height: 1.15;
+  }
+  /* One clear focus style everywhere: never removed without a replacement. */
+  :focus-visible {
+    outline: 3px solid #1B5E8C;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  .on-dark :focus-visible {
+    outline-color: #7FD1B9;
+  }
+  ::selection {
+    background: #DDF3EC;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8;
+  }
+  .eyebrow {
+    @apply font-display text-[13px] font-medium uppercase tracking-[0.14em] text-clinic;
+  }
+  /* Atkinson Hyperlegible slashes its zero; prices, times and dates read calmer in Lexend. */
+  .tnum {
+    font-family: Lexend, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.005em;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 font-display text-[15px] font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-clinic text-white hover:bg-clinic-dark;
+  }
+  .btn-secondary {
+    @apply btn border border-line bg-white text-ink hover:border-clinic hover:text-clinic;
+  }
+  .btn-quiet {
+    @apply btn px-3 text-clinic hover:bg-clinic-tint;
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-[#8a1f1f];
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[15px] font-bold text-ink;
+  }
+  .field-hint {
+    @apply mt-1.5 text-[14px] leading-snug text-ink-muted;
+  }
+  .field-error {
+    @apply mt-1.5 text-[14px] font-bold leading-snug text-danger;
+  }
+  .input {
+    @apply block min-h-[44px] w-full rounded-xl border border-[#B9CCDA] bg-white px-3.5 py-2.5 text-[16px] text-ink placeholder:text-ink-soft transition-colors focus:border-clinic focus-visible:outline-offset-0;
+  }
+  .input[aria-invalid='true'] {
+    @apply border-danger;
+  }
+
+  .panel {
+    @apply rounded-2xl border border-line bg-white;
+  }
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-[#E4EDF3];
+  }
+}

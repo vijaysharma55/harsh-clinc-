@@ -1,0 +1,9 @@
+# Single-page app on Apache/LiteSpeed hosting (Hostinger): serve real files as they are and send
+# every other path (for example /admin after a page refresh) to index.html for the app's router.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+  RewriteRule ^ index.html [L]
+</IfModule>
